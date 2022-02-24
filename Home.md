@@ -6,7 +6,7 @@
 * `train`: Contains other basic utilities for training
 
 ## Classes
-### Manager: 
+### Manager
 * A training manager
 
 - Properties:

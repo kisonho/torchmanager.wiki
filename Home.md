@@ -17,7 +17,7 @@
 	- model: A target `torch.nn.Module` to be trained
 	- optimizer: A `torch.optim.Optimizer` to train the model
 
-* Methods
+* Methods:
 	* `__init__`
 		* Constructor
         

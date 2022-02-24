@@ -1,6 +1,6 @@
 # Torchmanager Documentation
 ## Packages
-* `callbacks`: Contains callbacks for `fit` method in the manager
+* `[callbacks](#Callbacks)`: Contains callbacks for `fit` method in the manager
 * `losses`: Contains wrapped loss functions
 * `metrics`: Contains wrapped metric functions
 * `train`: Contains other basic utilities for training

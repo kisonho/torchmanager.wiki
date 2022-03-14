@@ -34,6 +34,25 @@ Contains other basic utilities for training
 			- model: An optional target `torch.nn.Module` to be trained
 			- optimizer: An optional `torch.optim.Optimizer` to train the model
 
+	- `_compile`
+		- Compiles the manager
+        
+	        - Parameters:
+		        - loss_fn: An optional `Loss` object to calculate the loss for single loss or a `dict` of losses in `Loss` with their names in `str` to calculate multiple losses
+		        - metrics: An optional `dict` of metrics with a name in `str` and a `Metric` object to calculate the metric
+		        - optimizer: An optional `torch.optim.Optimizer` to train the model
+
+	- `_train`
+		- The single training step for an epoch
+
+		- Parameters:
+			- dataset: The `data.DataLoader` for training dataset
+		        - device: A `torch.device` where the data is moved to, should be same as the model
+		        - use_multi_gpus: A `bool` flag of if using multi gpus
+		        - show_verbose: A `bool` flag of if showing progress bar
+		        - callbacks_list: A `list` of callbacks in `Callback`
+		- Returns: A summary of `dict` with keys as `str` and values as `float`
+
 	- `compile`
 		- Compiles the manager
         
@@ -62,17 +81,6 @@ Contains other basic utilities for training
 		- Method to load a manager from a saved `Checkpoint`. The manager will not be compiled with a loss function and its metrics.
 
 		- Returns: A loaded `Manager`
-
-	- `_train`
-		- The single training step for an epoch
-
-		- Parameters:
-		        - dataset: The `data.DataLoader` for training dataset
-		        - device: A `torch.device` where the data is moved to, should be same as the model
-		        - use_multi_gpus: A `bool` flag of if using multi gpus
-		        - show_verbose: A `bool` flag of if showing progress bar
-		        - callbacks_list: A `list` of callbacks in `Callback`
-	        - Returns: A summary of `dict` with keys as `str` and values as `float`
 
 	- `train_step`
 		- A single training step

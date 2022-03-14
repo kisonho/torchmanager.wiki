@@ -2,6 +2,9 @@
 ## callbacks: 
 Contains callbacks for `fit` method in the manager
 
+## Core:
+Contains required packages and core packages
+
 ## losses: 
 Contains wrapped loss functions
 

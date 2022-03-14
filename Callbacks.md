@@ -1,6 +1,5 @@
-# Callbacks Documentation
-## Classes
-### Callback
+# Classes
+## Callback
 * A basic training callback
 
 * Methods:
@@ -37,16 +36,16 @@
 * `on_train_start`
 	* The callback when training starts
 
-### LastCheckpoint
+## LastCheckpoint
 * The callback to save the last checkpoint during training
 
 - Properties:
 	- ckpt_path: A `str` of checkpoint path
 
-### MonitorType
+## MonitorType
 * The enum of monitor types
 
-### BestCheckpoint
+## BestCheckpoint
 * The callback to save the latest checkpoint for each epoch
 
 - Properties:
@@ -54,7 +53,7 @@
         - monitor: A `str` of the summary name to be monitored
         - monitor_type: A `MonitorType` of the monitor
 
-### TensorBoard
+## TensorBoard
 * The callback to record summary to tensorboard for each epoch
 
 - Properties:

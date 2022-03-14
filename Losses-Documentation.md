@@ -1,6 +1,5 @@
-# Losses Documentation
-## Classes
-### Loss
+# Classes
+## Loss
 The main loss function
 
 * Could be use as a decorator of a function
@@ -15,10 +14,10 @@ def loss_fn(input: torch.Tensor, target: torch.Tensor) -> torch.Tensor:
 	* Parameters:
 	        - loss_fn: A `Callable` function that accepts input or `y_pred` in `Any` kind and target or `y_true` in `Any` kind as inputs and gives a loss in `torch.Tensor`
 
-### CrossEntropy
+## CrossEntropy
 The cross entropy loss
 
-### FocalCrossEntropy
+## FocalCrossEntropy
 The focal cross entropy loss
 
 * Constructor:
@@ -27,23 +26,23 @@ The focal cross entropy loss
 	        - gamma: A `float` of gamma in focal cross entropy
 	        - calculate_average: A `bool` flag of if calculate average for the focal loss
 
-### KLDiv
+## KLDiv
 KL-Div Loss
 
-### MultiLosses
+## MultiLosses
 A loss with multiple losses
 
 - Properties:
 	- losses: A `list` of loss metrics in `Metric`
 
-### MultiOutputsLosses
+## MultiOutputsLosses
 A loss with multiple losses for multiple outputs
     
 - Properties:
 	- losses: A `dict` of loss metrics in `Metric`
 
-## Methods
-### loss
+# Methods
+## loss
 The loss wrapping function that wrap a function into a loss
 
 * Use as a decorator

@@ -26,26 +26,24 @@ Contains other basic utilities for training
 	- model: A target `torch.nn.Module` to be trained
 	- optimizer: A `torch.optim.Optimizer` to train the model
 
-* Methods:
-	* `__init__`
-		* Constructor
-        
-	        - Parameters:
+- Methods:
+	- Constructor:
+		- Parameters:
 			- loss_fn: An optional `Loss` object to calculate the loss for single loss or a `dict` of losses in `Loss` with their names in `str` to calculate multiple losses
 			- metrics: An optional `dict` of metrics with a name in `str` and a `Metric` object to calculate the metric
 			- model: An optional target `torch.nn.Module` to be trained
 			- optimizer: An optional `torch.optim.Optimizer` to train the model
 
-	* 	`compile`
-		* Compiles the manager
+	- `compile`
+		- Compiles the manager
         
 		- Parameters:
 			- loss_fn: A `Loss` object to calculate the loss for single loss or a `dict` of losses in `Loss` with their names in `str` to calculate multiple losses
 			- metrics: A `dict` of metrics with a name in `str` and a `Metric` object to calculate the metric
 			- optimizer: A `torch.optim.Optimizer` to train the model
 
-	* `fit`
-		* Training algorithm
+	- `fit`
+		- Training algorithm
 		
 		- Parameters:
 			- training_dataset: The `data.DataLoader` for training dataset
@@ -60,15 +58,15 @@ Contains other basic utilities for training
 			- **kwargs: Additional keyword arguments that will be passed to `train_step` method. If given, `train` method must be overriden to accept these arguments.
 	        - Returns: A trained `torch.nn.Module`
 
-	* (classmethod) `from_checkpoint`
-		* Method to load a manager from a saved `Checkpoint`. The manager will not be compiled with a loss function and its metrics.
+	- (classmethod) `from_checkpoint`
+		- Method to load a manager from a saved `Checkpoint`. The manager will not be compiled with a loss function and its metrics.
 
-		* Returns: A loaded `Manager`
+		- Returns: A loaded `Manager`
 
-	* `train`
-		* The single training step for an epoch
+	- `_train`
+		- The single training step for an epoch
 
-		* Parameters:
+		- Parameters:
 		        - dataset: The `data.DataLoader` for training dataset
 		        - device: A `torch.device` where the data is moved to, should be same as the model
 		        - use_multi_gpus: A `bool` flag of if using multi gpus
@@ -76,24 +74,24 @@ Contains other basic utilities for training
 		        - callbacks_list: A `list` of callbacks in `Callback`
 	        - Returns: A summary of `dict` with keys as `str` and values as `float`
 
-	* `train_step`
-		* A single training step
+	- `train_step`
+		- A single training step
 
 		- Parameters:
 			- x_train: The training data
 			- y_train: The training label
 		- Returns: A summary of `dict` with keys as `str` and values as `float`
 
-	* `test`
-		* Test target model
+	- `test`
+		- Test target model
 
 		- Parameters:
 			- dataset: A `data.DataLoader` to load the dataset
 			- use_multi_gpus: A `bool` flag to use multi gpus during testing
 		- Returns: A `dict` of validation summary
 
-	* `test_step`
-		* A single testing step
+	- `test_step`
+		- A single testing step
 
 		- Parameters:
 			- x_train: The testing data in `torch.Tensor`
@@ -103,11 +101,11 @@ Contains other basic utilities for training
 ## VerboseType
 Verbose type enum
 
-* ALL:
+- ALL:
 Display both loss and metrics in the progress bar description
-* NONE:
+- NONE:
 Display only time information in the progress bar description
-* LOSS:
+- LOSS:
 Display loss information in the progress bar description
-* METRICS:
+- METRICS:
 Display metrics information in the progress bar description

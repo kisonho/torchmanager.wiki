@@ -99,3 +99,15 @@ Contains other basic utilities for training
 			- x_train: The testing data in `torch.Tensor`
 			- y_train: The testing label in `torch.Tensor`
 		- Returns: A `dict` of validation summary
+
+## VerboseType
+Verbose type enum
+
+* ALL
+Display both loss and metrics in the progress bar description
+* NONE
+Display only time information in the progress bar description
+* LOSS
+Display loss information in the progress bar description
+* METRICS
+Display metrics information in the progress bar description

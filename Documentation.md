@@ -103,11 +103,11 @@ Contains other basic utilities for training
 ## VerboseType
 Verbose type enum
 
-* ALL
+* ALL:
 Display both loss and metrics in the progress bar description
-* NONE
+* NONE:
 Display only time information in the progress bar description
-* LOSS
+* LOSS:
 Display loss information in the progress bar description
-* METRICS
+* METRICS:
 Display metrics information in the progress bar description

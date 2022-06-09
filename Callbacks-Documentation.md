@@ -1,6 +1,6 @@
 # Classes 
 ## Callback
-* An empty basic training callback
+An empty basic training callback
 * Methods
 	* `on_batch_end`
 		* The callback when batch ends
@@ -30,22 +30,22 @@
 	        - initial_epoch: An `int` of initial epoch index
 
 ## LastCheckpoint
-* The callback to save the last checkpoint during training
+The callback to save the last checkpoint during training
 * extends: `Callback`
 - Properties:
 	- ckpt_path: A `str` of checkpoint path
 
 ## LrSchedueler
-* The callback to step learning rate scheduler
+The callback to step learning rate scheduler
 * extends: `Callback`
 - Parameters:
 	- freq: An `_lr.LrScheduleFreq` of the frequency to update learning rate
 
 ## MonitorType
-* The enum of monitor types
+The enum of monitor types
 
 ## BestCheckpoint
-* The callback to save the latest checkpoint for each epoch
+The callback to save the latest checkpoint for each epoch
 * extends: `LastCheckpoint`
 - Properties:
         - best_score: A `float` of the best score to be monitored
@@ -53,7 +53,7 @@
         - monitor_type: A `MonitorType` of the monitor
 
 ## TensorBoard
-* The callback to record summary to tensorboard for each epoch
+The callback to record summary to tensorboard for each epoch
 * extends: `Callback`
 - Properties:
         - writer: A `tensorboard.SummaryWriter` to record scalars

@@ -11,7 +11,7 @@ Contains wrapped loss functions
 ## [metrics](https://github.com/kisonho/torchmanager/wiki/Metrics-Documentation)
 Contains wrapped metric functions
 
-## train
+## [train](https://github.com/kisonho/torchmanager/wiki/Train-Documentation)
 Contains other basic utilities for training
 
 # Classes

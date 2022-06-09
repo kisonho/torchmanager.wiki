@@ -13,7 +13,7 @@ Contains other basic utilities for training
 
 # Classes
 ## BaseManager
-* The basic manager
+The basic manager
 - Properties:
         - compiled: A `bool` flag of if the manager has been compiled
         - loss_fn: A `Callable` method that takes the truth and predictions in `torch.Tensor` and returns a loss `torch.Tensor`
@@ -23,10 +23,10 @@ Contains other basic utilities for training
 * Methods:
 	* Constructor
 	        - Parameters:
-	        - loss_fn: An optional `Loss` object to calculate the loss for single loss or a `dict` of losses in `Loss` with their names in `str` to calculate multiple losses
-	        - metrics: An optional `dict` of metrics with a name in `str` and a `Metric` object to calculate the metric
-	        - model: An optional target `torch.nn.Module` to be trained
-	        - optimizer: An optional `torch.optim.Optimizer` to train the model
+		        - loss_fn: An optional `Loss` object to calculate the loss for single loss or a `dict` of losses in `Loss` with their names in `str` to calculate multiple losses
+		        - metrics: An optional `dict` of metrics with a name in `str` and a `Metric` object to calculate the metric
+		        - model: An optional target `torch.nn.Module` to be trained
+		        - optimizer: An optional `torch.optim.Optimizer` to train the model
 	* `compile`
 		* Compiles the manager
 	        - Parameters:
@@ -38,20 +38,20 @@ Contains other basic utilities for training
 		* classmethod
 	        - Returns: A loaded `Manager`
 	* `to_checkpoint`
-		* Convert the current manager to a checkpoint
+		Convert the current manager to a checkpoint
 	        - Returns: A `Checkpoint` with its model in `Module` type
 
 ## DataManager
-* The manager to load data during training or testing
+The manager to load data during training or testing
 * Methods:
 	* `unpack_data`
-		* Unpacks data to input and target
+		Unpacks data to input and target
 	        - Parameters:
 		        - data: `Any` kind of data object
 	        - Returns: A `tuple` of `Any` kind of input and `Any` kind of target
 
 ## TestingManager
-* A testing manager, only used for testing
+A testing manager, only used for testing
 * extends: `BaseManager`, `DataManager`
 - Properties
 	- compiled_losses: The loss function in `Loss` that must be exist
@@ -73,7 +73,7 @@ Contains other basic utilities for training
 		- Returns: A `dict` of validation summary
 
 ## Manager
-* A training manager
+A training manager
 * extends: `TestingManager`
 * [Deprecation Warning]: Method `train` becomes protected from v1.0.2, the public method will be removed from v1.2.0. Override `_train` method instead.
 - Properties

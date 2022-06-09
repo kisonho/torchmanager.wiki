@@ -2,6 +2,8 @@
 ## Loss
 The main loss function
 
+* extends: `Metric`
+
 * Could be use as a decorator of a function
 ```
 @Loss
@@ -17,8 +19,12 @@ def loss_fn(input: torch.Tensor, target: torch.Tensor) -> torch.Tensor:
 ## CrossEntropy
 The cross entropy loss
 
+* extends: `Loss`
+
 ## FocalCrossEntropy
 The focal cross entropy loss
+
+* extends: `Loss`
 
 * Constructor:
 	* Parameters:
@@ -29,14 +35,23 @@ The focal cross entropy loss
 ## KLDiv
 KL-Div Loss
 
+* extends: `Loss`
+
 ## MultiLosses
 A loss with multiple losses
+
+* extends: `Loss`
 
 - Properties:
 	- losses: A `list` of loss metrics in `Metric`
 
 ## MultiOutputsLosses
 A loss with multiple losses for multiple outputs
+
+* **Pending Depreciation Warning**: `MultiOutputsLosses` will be deprecated in v1.1.0, use `MultiLosses` along with `target` parameter for each loss instead.
+
+
+* extends: `Loss`
     
 - Properties:
 	- losses: A `dict` of loss metrics in `Metric`

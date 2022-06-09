@@ -52,11 +52,11 @@ Contains other basic utilities for training
 
 ## TestingManager
 * A testing manager, only used for testing
-* extends: `.manager.Manager`
-- Properties:
+* extends: `BaseManager`, `DataManager`
+- Properties
 	- compiled_losses: The loss function in `Loss` that must be exist
 	- compiled_metrics: The `dict` of metrics in `Metric` that does not contain losses
-* Methods:
+* Methods
 	* test
 		* Test target model
 	        - Parameters:
@@ -65,7 +65,6 @@ Contains other basic utilities for training
 		        - use_multi_gpus: A `bool` flag to use multi gpus during testing
 		        - show_verbose: A `bool` flag to show the progress bar during testing
 	        - Returns: A `dict` of validation summary
-
 	* test_step
 		* A single testing step
 		- Parameters:
@@ -75,12 +74,12 @@ Contains other basic utilities for training
 
 ## Manager
 * A training manager
-* extends: `.testing.Manager`
+* extends: `TestingManager`
 * [Deprecation Warning]: Method `train` becomes protected from v1.0.2, the public method will be removed from v1.2.0. Override `_train` method instead.
-- Properties:
+- Properties
 	- current_epoch: The `int` index of current training epoch
 	- compiled_optimizer: The `torch.optim.Optimizer` that must be exist
-* Methods:
+* Methods
 	* _train
 		* The single training step for an epoch
 	        - Parameters:

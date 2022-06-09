@@ -10,12 +10,12 @@
 	- save_weights_only: A `bool` flag of if only save state_dict of model
 - Methods
 	- Constructor
-        - `Parameters`:
-	        - model: A target `torch.nn.Module`
-	        - epoch: An `int` of epoch index
-	        - optimizer: An optional `torch.optim.Optimizer` to be recorded
-	        - loss_fn: An optional `torch.nn.Module` for loss function to be recorded
-	        - metrics: An optional `dict` of the metrics with key in `str` and value in `torch.nn.Module` to be recorded
+	        - Parameters:
+		        - model: A target `torch.nn.Module`
+		        - epoch: An `int` of epoch index
+		        - optimizer: An optional `torch.optim.Optimizer` to be recorded
+		        - loss_fn: An optional `torch.nn.Module` for loss function to be recorded
+		        - metrics: An optional `dict` of the metrics with key in `str` and value in `torch.nn.Module` to be recorded
         - `from_saved`
 	        - Load checkpoint from a saved checkpoint file
 	        - Parameters:

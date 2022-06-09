@@ -67,5 +67,4 @@ The mIoU metric for segmentation
 # Methods
 ## metric
 The metric wrapping function that wrap a function into a metric
-
-    * Use as a decorator
+ * Use as a decorator

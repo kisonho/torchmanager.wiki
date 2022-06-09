@@ -1,6 +1,6 @@
 # Classes
 ## Checkpoint
-* The callback to save the latest checkpoint for each epoch
+The callback to save the latest checkpoint for each epoch
 - Properties:
 	- last_epoch: An `int` of the last epoch index
 	- loss_fn: An optional `Loss` object
@@ -27,17 +27,17 @@
 		        - epoch: The `int` index of current epoch to save
 		        - ckpt_path: The `str` of checkpoint path to save
 ## LrScheduleFreq
-* The frequency enum of learning rate schedule
+The frequency enum of learning rate schedule
 
 # Methods
 ## initial_step_lr_scheduler
-* Initialize learning rate scheduler for the initial epochs before training starts
+Initialize learning rate scheduler for the initial epochs before training starts
 - Parameters:
 	- lr_scheduler: The given lr scheduler in `torch.optim.lr_scheduler._LRScheduler`
 	- initial_epoch: An `int` of the intial epoch index
 
 ## update_lr
-- Update lr scheduler and returns the current learning rate as a summary
-	- Parameters:
-	    - lr_scheduler: A `torch.optim.lr_scheduler._LRScheduler` to update
-	- Returns: A `dict` of lr summary
+Update lr scheduler and returns the current learning rate as a summary
+- Parameters:
+	- lr_scheduler: A `torch.optim.lr_scheduler._LRScheduler` to update
+- Returns: A `dict` of lr summary

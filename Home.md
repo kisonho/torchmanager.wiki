@@ -27,24 +27,24 @@ Contains other basic utilities for training
 	        - metrics: An optional `dict` of metrics with a name in `str` and a `Metric` object to calculate the metric
 	        - model: An optional target `torch.nn.Module` to be trained
 	        - optimizer: An optional `torch.optim.Optimizer` to train the model
-	* compile
+	* `compile`
 		* Compiles the manager
 	        - Parameters:
 		        - loss_fn: A `Loss` object to calculate the loss for single loss or a `dict` of losses in `Loss` with their names in `str` to calculate multiple losses
 		        - metrics: A `dict` of metrics with a name in `str` and a `Metric` object to calculate the metric
 		        - optimizer: A `torch.optim.Optimizer` to train the model
-	* from_checkpoint
+	* `from_checkpoint`
 		* Method to load a manager from a saved `Checkpoint`. The manager will not be compiled with a loss function and its metrics.
 		* classmethod
 	        - Returns: A loaded `Manager`
-	* to_checkpoint
+	* `to_checkpoint`
 		* Convert the current manager to a checkpoint
 	        - Returns: A `Checkpoint` with its model in `Module` type
 
 ## DataManager
 * The manager to load data during training or testing
 * Methods:
-	* unpack_data
+	* `unpack_data`
 		* Unpacks data to input and target
 	        - Parameters:
 		        - data: `Any` kind of data object
@@ -57,7 +57,7 @@ Contains other basic utilities for training
 	- compiled_losses: The loss function in `Loss` that must be exist
 	- compiled_metrics: The `dict` of metrics in `Metric` that does not contain losses
 * Methods
-	* test
+	* `test`
 		* Test target model
 	        - Parameters:
 		        - dataset: Either `SizedIterable` or `data.DataLoader` to load the dataset
@@ -65,7 +65,7 @@ Contains other basic utilities for training
 		        - use_multi_gpus: A `bool` flag to use multi gpus during testing
 		        - show_verbose: A `bool` flag to show the progress bar during testing
 	        - Returns: A `dict` of validation summary
-	* test_step
+	* `test_step`
 		* A single testing step
 		- Parameters:
 			- x_train: The testing data in `torch.Tensor`
@@ -80,7 +80,7 @@ Contains other basic utilities for training
 	- current_epoch: The `int` index of current training epoch
 	- compiled_optimizer: The `torch.optim.Optimizer` that must be exist
 * Methods
-	* _train
+	* `_train`
 		* The single training step for an epoch
 	        - Parameters:
 		        - dataset: A `SizedIterable` training dataset
@@ -91,7 +91,7 @@ Contains other basic utilities for training
 		        - verbose_type: A `view.VerboseType` that controls the display of verbose
 		        - callbacks_list: A `list` of callbacks in `Callback`
 	        - Returns: A summary of `dict` with keys as `str` and values as `float`
-	* fit
+	* `fit`
 		* Training algorithm
 	        - Parameters:
 		        - training_dataset: Any kind of training dataset, must performs to `SizedIterable`
@@ -105,7 +105,7 @@ Contains other basic utilities for training
 		        - callbacks_list: A `list` of callbacks in `Callback`
 		        - **kwargs: Additional keyword arguments that will be passed to `train` method.
 	        - Returns: A trained `torch.nn.Module`
-	* train_step
+	* `train_step`
 		* A single training step
 	        - Parameters:
 		        - x_train: The training data

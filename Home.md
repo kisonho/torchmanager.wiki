@@ -1,14 +1,14 @@
 # Packages
-## callbacks
+## [callbacks](https://github.com/kisonho/torchmanager/wiki/Callbacks-Documentation)
 Contains callbacks for `fit` method in the manager
 
 ## core
 Contains required packages and core packages
 
-## losses
+## [losses](https://github.com/kisonho/torchmanager/wiki/Losses-Documentation)
 Contains wrapped loss functions
 
-## metrics
+## [metrics](https://github.com/kisonho/torchmanager/wiki/Metrics-Documentation)
 Contains wrapped metric functions
 
 ## train

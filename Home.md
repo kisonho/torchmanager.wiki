@@ -1,17 +1,17 @@
 # Packages
-## callbacks: 
+## callbacks
 Contains callbacks for `fit` method in the manager
 
-## core:
+## core
 Contains required packages and core packages
 
-## losses: 
+## losses
 Contains wrapped loss functions
 
-## metrics: 
+## metrics
 Contains wrapped metric functions
 
-## train: 
+## train
 Contains other basic utilities for training
 
 # Classes

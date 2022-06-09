@@ -82,3 +82,9 @@ The mIoU metric for segmentation
         - Parameters:
 		- dim: An `int` of class dimension
 		- smooth: A `float` of smooth value to avoid zero devision
+
+# Methods
+## metric
+The metric wrapping function that wrap a function into a metric
+
+    * Use as a decorator

@@ -1,4 +1,4 @@
-# # Classes
+# Classes
 ## Metric
 The basic metric class
 

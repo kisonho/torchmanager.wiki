@@ -1,4 +1,5 @@
 # Classes 
+#torchmanager/callbacks
 ## Callback
 An empty basic training callback
 * Methods
@@ -29,6 +30,47 @@ An empty basic training callback
 	* Parameters:
 	        - initial_epoch: An `int` of initial epoch index
 
+## FrequencyCallback
+A callback with frequency control
+    * extends: `Callbacks`
+    * abstract class that needs implementation of `step` method
+    - Properties:
+	    - current_step: An `int` of the current step index
+	    - freq: A `WeightUpdateFreq` of the frequency type to update the weight
+
+## DynamicWeight
+An abstract dynamic weight callback that set weight dynamically
+    * extends: `.callback.FrequencyCallback`
+    * abstract class that needs implementation of `step` method
+
+## LambdaDynamicWeight
+A dynamic weight callback that set weight dynamically with lambda function
+* extends: `DynamicWeight`
+* Targeting to any object that performs to `.protocol.Weighted` protocol:
+```
+from torchmanager import losses
+loss_fi = losses.Loss(...) # where torchmanager.losses.Loss` performs to `.protocols.Weighted` protocol
+```
+
+* Passing defined functions into the `DynamicWeight` callback:
+```
+def weight_fn(step: int) -> int: ...
+dynamic_weight_callback = LambdaDynamicWeight(weight_fn, loss_fn)
+```
+
+* Or using Python lambda functions:
+```
+dyncami_weight_callback = LambdaDynamicWeight(lambda e: ..., loss_fn)
+```
+
+* Add to callbacks list and parsing to `fit` function:
+```
+from torchmanager import Manager
+manager = Manager(..., loss_fn=loss_fn, ...)
+callbacks_list = [..., dynamic_weight_callback]
+manager.fit(..., callbacks_list=callbacks_list)
+```
+
 ## LastCheckpoint
 The callback to save the last checkpoint during training
 * extends: `Callback`
@@ -54,7 +96,7 @@ The callback to save the latest checkpoint for each epoch
 
 ## TensorBoard
 The callback to record summary to tensorboard for each epoch
-* extends: `Callback`
+* extends: `FrequencyCallback`
 - Properties:
         - writer: A `tensorboard.SummaryWriter` to record scalars
 * Methods:

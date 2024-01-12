@@ -1,7 +1,11 @@
 # Packages 
 #torchmanager
+
 ## [callbacks](https://github.com/kisonho/torchmanager/wiki/Callbacks-Documentation)
 Contains callbacks for `fit` method in the manager
+
+## [configs](https://github.com/kisonho/torchmanager/wiki/Configs-Documentation)
+Contains organized configurations tools
 
 ## [losses](https://github.com/kisonho/torchmanager/wiki/Losses-Documentation)
 Contains wrapped loss functions

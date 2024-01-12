@@ -30,18 +30,38 @@ An empty basic training callback
 	* Parameters:
 	        - initial_epoch: An `int` of initial epoch index
 
+## EarlyStop
+The early stop callback that raises `StopTraining` error during the training if monitored metric not improved for several steps
+* extends: `Callback`
+
+- Properties:
+        - monitor: A `str` of monitored metric
+        - monitor_type: A `MonitorType` of either `MIN` of `MAX` mode for the best model
+        - steps: An `int` of steps to monitor
+
+## Experiment
+The callback that wraps last and best checkpoints in `checkpoints` folder by `last.model` and `best_*.model` with tensorboard logs in `data` folder together into a wrapped *.exp file
+* extends: `.callback.Callback`
+* requires: `tensorboard` package
+
+- Properties:
+        - best_ckpts: A `list` of `.ckpt.BestCheckpoint` callbacks that records best checkpoints
+        - last_ckpt: A `.ckpt.LastCheckpoint` callback that records the last checkpoint
+        - tensorboard: A `.ckpt.TensorBoard` callback that records data to tensorboard
+
 ## FrequencyCallback
 A callback with frequency control
-    * extends: `Callbacks`
-    * abstract class that needs implementation of `step` method
-    - Properties:
-	    - current_step: An `int` of the current step index
-	    - freq: A `WeightUpdateFreq` of the frequency type to update the weight
+* extends: `Callbacks`
+* abstract class that needs implementation of `step` method
+
+- Properties:
+        - current_step: An `int` of the current step index
+	- freq: A `WeightUpdateFreq` of the frequency type to update the weight
 
 ## DynamicWeight
 An abstract dynamic weight callback that set weight dynamically
-    * extends: `.callback.FrequencyCallback`
-    * abstract class that needs implementation of `step` method
+* extends: `.callback.FrequencyCallback`
+* abstract class that needs implementation of `step` method
 
 ## LambdaDynamicWeight
 A dynamic weight callback that set weight dynamically with lambda function

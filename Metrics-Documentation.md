@@ -130,4 +130,8 @@ The Structural Similarity Index metric
 # Methods
 ## metric
 The metric wrapping function that wrap a function into a metric
- * Use as a decorator
+* Use as a decorator
+
+## metric_fn
+The loss wrapping function that wrap a function with target and weight given into a loss
+* Use as a decorator

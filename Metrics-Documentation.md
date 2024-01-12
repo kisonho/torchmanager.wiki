@@ -39,9 +39,10 @@ The accuracy metric for normal integer labels
 The accuracy metric for categorical labels
 * extends: `SparseCategoricalAccuracy`
 
-## MAE
-The Mean Absolute Error metric
-* extends: `Metric`
+## BinaryConfusionMetric
+The binary confusion metrics that calculates TP, FP, and FN and forward further to calculate the final metric
+* extends: `.metric.Metric`
+* Abstract class
 
 ## ConfusionMetrics
 The metric that calculates confusion metrics
@@ -51,9 +52,48 @@ The metric that calculates confusion metrics
 	        - num_classes: An `int` of the total number of classes
 	        - target: A `str` of target name in `input` and `target` during direct calling
 
+- Methods to implement:
+        - forward_metric: The main method that accepts TP, TN, FP, and FN as `torch.Tensor` and returns the final metric as `torch.Tensor`
+
+## Dice
+The dice score metrics
+* extends: `BinaryConfusionMetric`
+
+## F1
+The f1 score metrics
+* extends: `BinaryConfusionMetric`
+
+## FeatureMetric
+A metric that extracts inputs and targets with feature extractor and evaluates the extracted features instead of raw inputs
+* Extends: `.metric.Metric`
+* Generic class of `Module`
+
+- Parameters:
+        - feature_extractor: A `Module` to extract the features
+
+## ExtractorScore
+A general feature score metric which can be used as `InceptionScore` by taking the `feature_extractor` as an InceptionV3 model
+* Extends: `FeatureExtractorMetric`
+* Generic class of `Module`
+
+## FID
+Fréchet Inception Distance (FID) metric
+* Extends: `FeatureExtractorMetric`
+* Generic class of `Module`
+
+- Properties:
+        - use_linalg: A `bool` flag of if use `scipy.linalg` package
+
 ## InstanceIoU
 The iIoU metric for segmentation
 * extends: `ConfusionMetrics`
+
+## MAE
+The Mean Absolute Error metric
+* extends: `Metric`
+
+- Properties:
+        - reduction: A `.loss.Reduction` of reduction method
 
 ## MeanIoU
 The mIoU metric for segmentation
@@ -63,6 +103,29 @@ The mIoU metric for segmentation
         - Parameters:
 		- dim: An `int` of class dimension
 		- smooth: A `float` of smooth value to avoid zero devision
+
+## PartialDice
+The partial dice score for a specific class index
+* extends `Dice`
+
+- Properties:
+        - class_idx: An `int` of the target class index
+
+## Precision
+The precision score metric
+* extends: `BinaryConfusionMetric`
+
+## Recall
+The recall score metric
+* extends: `BinaryConfusionMetric`
+
+## SSIM
+The Structural Similarity Index metric
+* extends: `Metrics`
+
+- Properties:
+        - window: A random gaussian window
+        - window_size: An `int` of the window size
 
 # Methods
 ## metric

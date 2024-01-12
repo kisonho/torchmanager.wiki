@@ -17,6 +17,14 @@ def loss_fn(input: torch.Tensor, target: torch.Tensor) -> torch.Tensor:
 The cross entropy loss
 * extends: `Loss`
 
+## Dice
+The dice loss
+* extends: `Loss`
+
+## DiceCE
+Combined `Dice` loss and `CrossEntropy` loss
+* extends: `CrossEntropy`, `Dice`
+
 ## FocalCrossEntropy
 The focal cross entropy loss
 * extends: `Loss`
@@ -29,6 +37,20 @@ The focal cross entropy loss
 ## KLDiv
 KL-Div Loss
 * extends: `Loss`
+
+## MAE
+The MAE loss
+
+* extends `_ReductableLoss`
+
+## MSE
+The MSE loss
+
+* extends `_ReductableLoss`
+
+- Properties:
+        - reduction: A `.loss.Reduction` of reduction method
+        - replace_nan: A `boolean` flag of if replacing nan results to zeros
 
 ## MultiLosses
 A loss with multiple losses
